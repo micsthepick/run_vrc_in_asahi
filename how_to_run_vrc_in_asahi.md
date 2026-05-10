@@ -46,3 +46,16 @@ muvm --emu=fex --tty --interactive \
   protontricks 438100 vcrun2019
 ```
 
+1. Run VRChat:
+unfortunately at this time EAC doesn't seem to be cooperating with muvm, or there's some odd issue like that, but you can still launch in offline mode:
+```
+PROTON="$HOME/.local/share/Steam/compatibilitytools.d/GE-Proton10-33-rtsp23-4"
+cd $HOME/.local/share/Steam/steamapps/common/VRChat
+muvm --emu=fex --tty --interactive \
+  -e SteamAppId=438100 \
+  -e STEAM_COMPAT_APP_ID=438100 \
+  -e STEAM_COMPAT_DATA_PATH=$HOME/.steam/steam/steamapps/compatdata/438100 \
+  -e STEAM_COMPAT_CLIENT_INSTALL_PATH=$HOME/.local/share/Steam \
+  -e WINEPREFIX=$HOME/.steam/steam/steamapps/compatdata/438100/pfx \
+  protontricks-launch --appid 438100 $HOME/.local/share/Steam/steamapps/common/VRChat/VRChat.exe
+```
